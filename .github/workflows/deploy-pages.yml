@@ -1,0 +1,50 @@
+name: Publicar site da Escola
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Preparar site e endereços existentes
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.*' --exclude='*.gs' --exclude='CONFIGURAR-INTEGRACAO.md' github-pages-repo/ _site/
+          test -f _site/index.html
+          touch _site/.nojekyll
+          find _site -type f \( -name '*.html' -o -name 'robots.txt' -o -name 'sitemap.xml' \) \
+            -exec sed -i 's|https://escolakarenabecia\.com\.br/|https://karenabecia.com.br/|g' {} +
+          sed -i "s|<head>|<head><base href=\"\${BASE_PATH%/}/\">|" _site/404.html
+          mkdir -p _site/github-pages-repo
+          rsync -a --exclude='/github-pages-repo/' _site/ _site/github-pages-repo/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
