@@ -1,0 +1,4 @@
+.iti { width: 100%; min-width: 0; color: #111827; }
+.iti .iti__selected-country { margin: 0; }
+.iti .iti__selected-dial-code { white-space: nowrap; font-size: .8rem; }
+.iti__dropdown-content { color: #111827; font-size: .875rem; }

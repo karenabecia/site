@@ -1,0 +1,55 @@
+(() => {
+  const dialog = document.querySelector('#claude-waitlist-dialog');
+  const form = document.querySelector('#claude-waitlist-form');
+  if (!dialog || !form) return;
+
+  const endpoint = 'https://script.google.com/macros/s/AKfycbygwiAse50CouWmuFcsKClLXQ-z6_3Z1oCijj9klGZZuYL3ZydMpx-MBLh7FQd5BP3e/exec';
+  const submit = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.claude-form-status');
+  const success = dialog.querySelector('.claude-dialog-success');
+
+  document.querySelectorAll('[data-open-claude-waitlist]').forEach(button => {
+    button.addEventListener('click', () => {
+      form.hidden = false;
+      success.hidden = true;
+      status.textContent = '';
+      dialog.showModal();
+      requestAnimationFrame(() => form.elements.nome.focus());
+    });
+  });
+
+  dialog.querySelectorAll('[data-close-claude-waitlist]').forEach(button => {
+    button.addEventListener('click', () => dialog.close());
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity() || form.elements.empresa.value) return;
+
+    const fields = new FormData(form);
+    const payload = {
+      tipo: 'lista-espera-claude',
+      nome: String(fields.get('nome') || '').trim(),
+      email: String(fields.get('email') || '').trim(),
+      telefone: String(fields.get('telefone') || '').trim(),
+      origem: location.href,
+      empresa: ''
+    };
+
+    submit.disabled = true;
+    status.textContent = 'Enviando seu cadastro…';
+    try {
+      await window.submitSchoolLead(endpoint, form, payload);
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+    } catch {
+      status.textContent = 'Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
