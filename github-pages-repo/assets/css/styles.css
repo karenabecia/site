@@ -468,6 +468,10 @@ footer .footer-inner{grid-template-columns:2fr repeat(3,1fr)}.footer-social a{di
 /* Impede que carrosséis e pilhas animadas criem rolagem lateral no mobile. */
 html{overflow-x:hidden}
 
+.incompany-hero .incompany-hero-title{margin:0 0 16px;padding:14px 18px;border-radius:14px;background:#0d1c27;color:#fff;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.2}
+.incompany-proof .incompany-proof-grid{grid-template-columns:minmax(0,1fr);margin-top:0}
+@media(min-width:901px){.incompany-formats .incompany-format-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* Páginas institucionais e de utilidade */
 .copyright{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-legal{display:flex;gap:18px}.footer-legal a:hover{color:var(--orange)}
 .utility-page{background:#fff}.utility-main{position:relative;isolation:isolate;min-height:calc(100vh - 82px);display:grid;place-items:center;overflow:hidden}.utility-main::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-230px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(87,185,92,.2),transparent 68%)}.utility-card{width:min(900px,calc(100% - 40px));margin:auto;padding:clamp(42px,7vw,76px);border:1px solid #e5e7eb;border-top:6px solid var(--orange);border-radius:28px;background:#fff;box-shadow:0 24px 65px rgba(2,6,23,.09)}.utility-card h1{font-size:clamp(2.7rem,6vw,5rem)}.utility-card .lead{max-width:700px}.utility-card .button{margin-top:12px}.utility-card-error{border-top-color:var(--green)}.utility-card-error h1 em{display:block}
