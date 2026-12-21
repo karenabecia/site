@@ -42,12 +42,7 @@
     submit.disabled = true;
     status.textContent = 'Enviando seu cadastro…';
     try {
-      await fetch(endpoint, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
+      await window.submitSchoolLead(endpoint, form, payload);
       form.reset();
       form.hidden = true;
       success.hidden = false;

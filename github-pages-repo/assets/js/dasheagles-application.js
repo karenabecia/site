@@ -37,8 +37,11 @@
     invalid.focus();
     return false;
   };
-  form.querySelectorAll('.application-next').forEach(button => button.addEventListener('click', () => {
-    if (validateStep(steps[currentStep])) showStep(currentStep + 1);
+  form.querySelectorAll('.application-next').forEach(button => button.addEventListener('click', async () => {
+    const step = currentStep;
+    if (!validateStep(steps[step])) return;
+    if (step === 0 && !await window.getSchoolPhoneNumber(form.elements.telefone)) return;
+    if (currentStep === step) showStep(step + 1);
   }));
   form.querySelectorAll('.application-back').forEach(button => button.addEventListener('click', () => showStep(currentStep - 1)));
   form.addEventListener('submit', async event => {
@@ -48,7 +51,7 @@
     const payload = { tipo:'aplicacao-dasheagles', nome:data.get('nome'), email:data.get('email'), telefone:data.get('telefone'), treinamento:'Mentoria DashEagles', ferramentas:[], origem:location.href, momento:data.get('momento'), objetivos:data.get('objetivos'), barreiras:data.get('barreiras'), resultados:data.get('resultados'), contribuicao:data.get('contribuicao'), porqueVoce:data.get('porque_voce'), investimento:data.get('investimento'), empresa:'' };
     const button=form.querySelector('.application-submit'), status=form.querySelector('.application-status');
     button.disabled=true; status.textContent='Enviando sua aplicação…';
-    try { await fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}); form.hidden=true; success.hidden=false; success.focus(); }
+    try { await window.submitSchoolLead(endpoint, form, payload); form.hidden=true; success.hidden=false; success.focus(); }
     catch { status.textContent='Não foi possível enviar agora. Confira sua conexão e tente novamente.'; button.disabled=false; }
   });
 })();

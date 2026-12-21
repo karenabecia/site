@@ -11,7 +11,7 @@
   <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Escola Karen Abecia">
   <meta property="og:title" content="Implementação de Claude — Lista de Espera"><meta property="og:description" content="Entre na lista de espera e aprenda a aplicar Claude em dados, Excel, Power BI e Dashboards."><meta property="og:url" content="https://escolakarenabecia.com.br/implementacao-claude/">
   <link rel="stylesheet" href="../assets/css/styles.css">
-</head>
+<link rel="stylesheet" href="../assets/vendor/intl-tel-input/css/intlTelInput.min.css"><link rel="stylesheet" href="../assets/css/lead-phone.css"></head>
 <body class="claude-page">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
@@ -50,6 +50,6 @@
   <dialog class="claude-dialog" id="claude-waitlist-dialog" aria-labelledby="claude-dialog-title"><form id="claude-waitlist-form"><button class="claude-dialog-close" type="button" aria-label="Fechar formulário" data-close-claude-waitlist>×</button><p class="eyebrow">Lista de espera</p><h2 id="claude-dialog-title">Seja avisado sobre a próxima turma.</h2><label>Nome completo<input name="nome" autocomplete="name" required></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Telefone / WhatsApp<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" required pattern="\+?[0-9\s().-]{8,20}" title="Informe um telefone com DDD ou código do país." placeholder="Ex.: +55 11 97033-9477"></label><input class="lead-honeypot" name="empresa" tabindex="-1" autocomplete="off"><button class="button claude-primary" type="submit">Confirmar cadastro</button><p class="claude-form-status" role="status"></p></form><div class="claude-dialog-success" hidden><span aria-hidden="true">✓</span><h2>Cadastro recebido!</h2><p>Você está na lista para receber novidades sobre a próxima turma da Implementação de Claude.</p><button class="button claude-primary" type="button" data-close-claude-waitlist>Fechar</button></div></dialog>
   <footer data-shared-footer data-root="../"></footer>
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/claude-waitlist.js" defer></script>
+  <script src="../assets/vendor/intl-tel-input/js/intlTelInputWithUtils.min.js" defer></script><script src="../assets/js/lead-submission.js" defer></script><script src="../assets/js/claude-waitlist.js" defer></script>
 </body>
 </html>
